@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Coming Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        background:
+          radial-gradient(120% 90% at 50% 38%, #14315e 0%, #0b2148 42%, #061633 78%, #040f26 100%);
+        color: #f4ecd8;
+        font-family: "Cormorant Garamond", "Didot", "Bodoni MT", Georgia, serif;
+        overflow: hidden;
+      }
+
+      /* Fine inset frame */
+      .frame {
+        position: fixed;
+        inset: clamp(14px, 3.2vmin, 34px);
+        border: 1px solid rgba(201, 168, 106, 0.55);
+        pointer-events: none;
+      }
+      .frame::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        border: 1px solid rgba(201, 168, 106, 0.22);
+      }
+      /* Corner ticks */
+      .frame i {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-color: rgba(216, 184, 120, 0.9);
+        border-style: solid;
+        border-width: 0;
+      }
+      .frame i:nth-child(1) { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+      .frame i:nth-child(2) { top: -1px; right: -1px; border-top-width: 1px; border-right-width: 1px; }
+      .frame i:nth-child(3) { bottom: -1px; left: -1px; border-bottom-width: 1px; border-left-width: 1px; }
+      .frame i:nth-child(4) { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+
+      main {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: clamp(40px, 8vmin, 96px);
+        text-align: center;
+      }
+
+      .inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(22px, 4.5vmin, 40px);
+      }
+
+      h1 {
+        margin: 0;
+        font-weight: 300;
+        font-size: clamp(3.4rem, 13.5vw, 10.5rem);
+        line-height: 1.02;
+        letter-spacing: 0.015em;
+        color: #f6efdc;
+        text-wrap: balance;
+      }
+      h1 .soon {
+        font-style: italic;
+        font-weight: 400;
+        color: #d8b878;
+      }
+
+      .rule {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: min(340px, 58vw);
+      }
+      .rule::before,
+      .rule::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(201, 168, 106, 0.75));
+      }
+      .rule::after {
+        background: linear-gradient(90deg, rgba(201, 168, 106, 0.75), transparent);
+      }
+      .rule span {
+        width: 7px;
+        height: 7px;
+        transform: rotate(45deg);
+        border: 1px solid rgba(216, 184, 120, 0.95);
+        background: rgba(216, 184, 120, 0.18);
+        flex: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .inner {
+          animation: settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes settle {
+          from { opacity: 0; transform: translateY(14px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <main>
+      <div class="inner">
+        <div class="rule" aria-hidden="true"><span></span></div>
+        <h1>Coming <span class="soon">Soon</span></h1>
+        <div class="rule" aria-hidden="true"><span></span></div>
+      </div>
+    </main>
+  </body>
+</html>
